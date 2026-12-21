@@ -1,35 +1,17 @@
 import argparse
-from pathlib import Path
 
+parser = argparse.ArgumentParser()
+parser.add_argument("text", nargs="?", help="Текст для записи")
+parser.add_argument("-f", "--file", default="Task1_output.txt", help="Имя файла")
+parser.add_argument("-r", "--read", action="store_true", help="Прочитать файл")
+args = parser.parse_args()
 
-def main():
-    parser = argparse.ArgumentParser(description="Запись и чтение файла")
-    parser.add_argument("text", nargs="?", help="текст для записи")
-    parser.add_argument(
-        "-f", "--file", type=Path, default=Path("Task1_output.txt"),
-        help="имя файла (по умолчанию %(default)s)",
-    )
-    parser.add_argument("-r", "--read", action="store_true", help="вывести текст файла")
-    args = parser.parse_args()
-
-    if args.read:
-        if args.text is not None:
-            parser.error("В режиме чтения не указывайте текст для записи.")
-        try:
-            content = args.file.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as error:
-            parser.error(f"Ошибка чтения файла: {error}")
-        print(content, end="")
-        return
-
-    if not args.text or not args.text.strip():
-        parser.error("Укажите непустой текст для записи.")
-
-    try:
-        args.file.write_text(args.text, encoding="utf-8")
-    except OSError as error:
-        parser.error(f"Ошибка записи файла: {error}")
-
-
-if __name__ == "__main__":
-    main()
+if args.read:
+    with open(args.file, "r", encoding="utf-8") as file:
+        text = file.read()
+    print(text, end="")
+elif not args.text:
+    parser.error("Введите текст для записи")
+else:
+    with open(args.file, "w", encoding="utf-8") as file:
+        file.write(args.text)
