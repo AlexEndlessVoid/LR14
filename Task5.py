@@ -15,12 +15,8 @@ if args.read or args.count:
     if args.count:
         print("Слов:", len(text.split()))
         print("Строк:", len(text.splitlines()))
+elif not args.text:
+    parser.error("Введите текст для записи")
 else:
-    try:
-        if not args.text:
-            raise ValueError("Введите текст для записи")
-    except ValueError as error:
-        parser.error(str(error))
-    else:
-        with open(args.file, "w", encoding="utf-8") as file:
-            file.write(args.text)
+    with open(args.file, "w", encoding="utf-8") as file:
+        file.write(args.text)

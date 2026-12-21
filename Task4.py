@@ -10,12 +10,8 @@ if args.read:
     with open(args.file, "r", encoding="utf-8") as file:
         text = file.read()
     print(text, end="")
+elif not args.text:
+    parser.error("Введите текст для записи")
 else:
-    try:
-        if not args.text:
-            raise ValueError("Введите текст для записи")
-    except ValueError as error:
-        parser.error(str(error))
-    else:
-        with open(args.file, "w", encoding="utf-8") as file:
-            file.write(args.text)
+    with open(args.file, "w", encoding="utf-8") as file:
+        file.write(args.text)
