@@ -9,4 +9,4 @@ if not args.text:
     parser.error("Введите текст для записи")
 
 with open(args.file, "w", encoding="utf-8") as file:
-    file.write(args.text)asd
+    file.write(args.text)

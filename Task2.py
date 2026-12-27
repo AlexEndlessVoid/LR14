@@ -6,4 +6,4 @@ parser.add_argument("-f", "--file", default="Task1_output.txt", help="Имя ф�
 args = parser.parse_args()
 
 with open(args.file, "w", encoding="utf-8") as file:
-    file.write(args.text)asd
+    file.write(args.text)
